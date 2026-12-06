@@ -1,0 +1,28 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Sensitive / large: never commit
+data/raw/
+data/apks/
+*.mitm
+*.apk
+*.apks
+config/canaries.yaml
+# Full request table contains unredacted headers/bodies
+data/processed/requests.*
+
+.DS_Store
+config/android_ids.yaml
+data/apks_spare/
+*.apkm
+*.xapk
+.venv-exodus/
+*.mitm.log
+# Frida: server binary is downloaded (see methodology); hook logs contain unredacted plaintext
+tools/frida-server-*
+*.frida.jsonl
+data/raw_excluded/
+config/redact_private.yaml

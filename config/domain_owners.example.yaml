@@ -1,0 +1,154 @@
+# Domain map - manual layer, applied BEFORE DuckDuckGo Tracker Radar and Exodus (pipeline/domain_map.py).
+# Copy to config/domain_owners.yaml and fill in. Every manual entry should carry its evidence.
+# "first_party" = the app's own backend. "hosting" = shared cloud/CDN: the owner is the infrastructure
+# provider, NOT the party that receives the data, so such domains are never counted as a named recipient.
+first_party:
+  com.example.app:
+  - example-app.com
+publisher_content:
+- example-news.com
+hosting:
+- amazonaws.com
+- cloudfront.net
+- cloudfunctions.net
+- akamaized.net
+- on.aws
+- appspot.com
+- firebaseio.com
+- googleusercontent.com
+- azureedge.net
+- fastly.net
+manual:
+  example-tracker.net:
+    owner: Example Ad Network
+    category: advertising
+    confidence: likely
+    evidence: 'How ownership was established: SDK class names that reference the domain (dexdump), RDAP, vendor
+      docs.'
+categories:
+  advertising:
+  - Google
+  - Amazon.com
+  - ByteDance
+  - Vungle
+  - Facebook
+  - Unity (ironSource)
+  - InMobi
+  - Liftoff
+  - MGID
+  - AdColony
+  - Mobvista
+  - Appodeal
+  - Permutive
+  - ID5
+  - Monet Engine
+  - Criteo
+  - PubMatic
+  - Moloco
+  - IPONWEB
+  - BrightLine
+  - RTB House
+  - DoubleVerify
+  - Quantcast
+  - Magnite
+  - OpenX
+  - eyeota
+  - The Ozone Project
+  - Lotame Solutions
+  - Improve Digital
+  - Sovrn Holdings
+  - Smartadserver
+  - Ogury
+  - Adform
+  - OneTag
+  - The Media Trust
+  - YieldMo
+  - Microsoft
+  - Triton Digital
+  - Adobe
+  attribution:
+  - AppLovin
+  - AppsFlyer
+  - Branch Metrics
+  - Singular
+  - Button
+  analytics:
+  - Braze
+  - CleverTap
+  - Chartbeat
+  - comScore
+  - Marfeel
+  - Hotjar
+  - Optimizely
+  - Bugsnag
+  - Urban Airship
+  - Helpshift
+  - Zendesk
+  - Cloudflare
+  - Ahrefs
+  consent:
+  - Didomi
+  - OneTrust
+  - Sourcepoint
+  payments:
+  - RevenueCat
+  - Stripe
+  - Ant Financial
+  - Arkose Labs
+  content:
+  - Twitter
+  - Warner Bros. Discovery
+  - Al Jazeera
+  - BBC
+  - EDICIONES EL PAIS
+  - Middle East News
+  - OpenJS Foundation
+  - Apple
+  - Akamai
+  - Bitly
+  - Tencent
+domain_categories:
+  doubleclick.net: advertising
+  googlesyndication.com: advertising
+  googleadservices.com: advertising
+  admob.com: advertising
+  googletagservices.com: advertising
+  app-measurement.com: analytics
+  google-analytics.com: analytics
+  googletagmanager.com: analytics
+  crashlytics.com: analytics
+  firebase.com: analytics
+  applovin.com: advertising
+  applvn.com: advertising
+  adjust.com: attribution
+  facebook.com: advertising
+  google.com: platform
+  googleapis.com: platform
+  gstatic.com: platform
+  gvt1.com: platform
+  youtube.com: content
+  ytimg.com: content
+host_overrides:
+  dxxxxxxxxxxxxx.cloudfront.net:
+    owner: com.example.app (first party)
+    category: first_party
+    evidence: Why this host on shared hosting belongs to the app.
+companies:
+  Google:
+    parent: Alphabet
+    hq: US
+  Google Ad Manager / AdMob:
+    parent: Alphabet
+    hq: US
+  Adjust:
+    parent: AppLovin
+    hq: US
+  Braze:
+    parent: Braze
+    hq: US
+  Pangle:
+    parent: ByteDance
+    hq: CN
+  ByteDance:
+    parent: ByteDance
+    hq: CN

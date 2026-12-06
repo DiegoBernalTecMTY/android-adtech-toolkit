@@ -1,0 +1,14 @@
+# Claims backed by a redacted excerpt (pipeline/evidence.py). flow_id = row in data/processed/requests.parquet.
+# fields: extra request_fields names (or prefixes) to show; detector-matched fields are added unless only_listed.
+- id: E01_example_location
+  title: Example app sent precise location and the advertising ID to an ad exchange
+  claim: "One ad request carries the planted GPS position and the advertising ID."
+  flow_id: 00000000-0000-0000-0000-000000000000
+  fields: ["body:app.bundle"]
+  note: "Optional note shown under the table."
+# A value inside a base64 field that decodes to protobuf:
+#   decode_b64_protobuf: {field: "query:context", show: ["5.8.2"], labels: {"5.8.2.3": advertising ID}}
+# A Frida event instead of a request:
+#   frida_log: data/raw/<capture>.frida.jsonl
+#   hook: cipher
+#   contains: ["latitude"]

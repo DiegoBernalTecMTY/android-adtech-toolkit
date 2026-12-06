@@ -1,0 +1,2 @@
+id,role,package,app_title,developer,category,region_relevance,expects_location,declared_location_shared,declared_location_collected,declared_device_ids_shared,declared_device_ids_collected,install_count,contains_ads,manifest_location_perms,version,apk_sha256,rationale
+A1,core,com.example.app,Example App,Example Ltd,Weather,CO,y,n,y,n,y,10M+,y,,,,"why it is in the sample"

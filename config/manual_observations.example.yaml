@@ -1,0 +1,7 @@
+# Observations the canary detector cannot make (encrypted payloads, Frida-only evidence, non-canary
+# personal data such as a test account's e-mail). Joined into the app summary and network graph.
+- app: com.example.app
+  company: Example Analytics
+  data: E-mail address (test account)
+  form: plain
+  evidence: "POST api.example-analytics.com, field user_properties.email"

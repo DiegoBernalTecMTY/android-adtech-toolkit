@@ -1,0 +1,18 @@
+# Copy to config/canaries.yaml (gitignored) and fill with the real values from your emulator.
+gaid: "00000000-0000-0000-0000-000000000000"   # Settings > Google > Ads
+location:
+  lat: 4.6097123      # the value apps RECEIVE (verify with: adb shell dumpsys location)
+                      # plant with: adb emu geo fix <lon> <lat>  (lon first! see methodology on NMEA truncation)
+  lon: -74.0817456
+  plant: "-74.0817457 4.6097124"   # args for "adb emu geo fix" (lon lat); check the delivered value matches lat/lon above
+  min_decimals: 2     # coarsest precision still reported as a hit (both lat AND lon must match)
+device:
+  model: "sdk_gphone64_arm64"                       # adb shell getprop ro.product.model
+  build_fingerprint: "google/sdk_gphone64_arm64/..." # adb shell getprop ro.build.fingerprint
+  android_id: "0000000000000000"                    # adb shell settings get secure android_id
+device_state:            # planted by scripts/capture.sh at the start of every session
+  battery: 73            # percent; unplugged, discharging
+  brightness: 137        # screen_brightness 0-255 (manual mode) = 53.7%
+  volume: 7              # music stream index ...
+  volume_max: 15         # ... out of this max (= 46.7%)
+  acceleration: [0.4321, 6.8765, 7.0234]   # m/s^2 x:y:z (|g| ~ 9.84, phone tilted back)
